@@ -1,0 +1,120 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+// --- ЗАВДАННЯ 2.1 ---
+void task2_1() {
+    cout << "--- Zavdannia 2.1 ---" << endl;
+    double x;
+    cout << "Vvedit x: ";
+    cin >> x;
+    cout << "cos(" << x << ") = " << cos(x) << endl;
+}
+
+// --- ЗАВДАННЯ 2.2 ---
+void task2_2() {
+    cout << "\n--- Zavdannia 2.2 ---" << endl;
+    double a, b, c;
+    cout << "Vvedit katety a ta b cherez probil: ";
+    cin >> a >> b;
+    c = sqrt(a * a + b * b);
+    cout << "Gipotenuza c = " << c << endl;
+}
+
+// --- ЗАВДАННЯ 2.3 ---
+void task2_3() {
+    cout << "\n--- Zavdannia 2.3 ---" << endl;
+    double a, b, c;
+    cout << "Vvedit storony trykutnyka a, b, c: ";
+    cin >> a >> b >> c;
+    
+    // Перевірка чи існує такий трикутник
+    if (a + b > c && a + c > b && b + c > a) {
+        double p = (a + b + c) / 2.0; // Півпериметр
+        double s = sqrt(p * (p - a) * (p - b) * (p - c)); // Формула Герона
+        cout << "Ploscha S = " << s << endl;
+    } else {
+        cout << "Takogo trykutnyka ne isnuie!" << endl;
+    }
+}
+
+// --- ЗАВДАННЯ 2.4 ---
+void task2_4() {
+    cout << "\n--- Zavdannia 2.4 ---" << endl;
+    double x;
+    cout << "Vvedit x dlya mnogochleniv: ";
+    cin >> x;
+
+    // a) y = x^4 + 2x^2 + 1 = (x^2 + 1)^2 (2 операції)
+    double x2 = x * x;
+    double y_a = (x2 + 1) * (x2 + 1);
+
+    // б) y = x^4 + x^3 + x^2 + x + 1 (Схема Горнера)
+    double y_b = (((x + 1) * x + 1) * x + 1) * x + 1;
+
+    // в) y = x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1 = (x + 1)^5
+    double x_plus_1 = x + 1;
+    double xp2 = x_plus_1 * x_plus_1;
+    double y_v = xp2 * xp2 * x_plus_1;
+
+    cout << "a) y = " << y_a << endl;
+    cout << "b) y = " << y_b << endl;
+    cout << "v) y = " << y_v << endl;
+}
+
+// --- ЗАВДАННЯ 2.5 ---
+// Функція Розенброка (окремо за завданням)
+double Rosenbrock2d(double x, double y) {
+    return 100.0 * pow(x * x - y, 2) + pow(x - 1.0, 2);
+}
+
+void task2_5() {
+    cout << "\n--- Zavdannia 2.5 ---" << endl;
+    cout << "Rosenbrock(0, 0) = " << Rosenbrock2d(0, 0) << endl;
+    cout << "Rosenbrock(1, 1) = " << Rosenbrock2d(1, 1) << endl;
+    cout << "Rosenbrock(2, 3) = " << Rosenbrock2d(2, 3) << endl;
+}
+
+// --- ЗАВДАННЯ 2.6 ---
+// Допоміжна функція для довжини відрізка
+double distance2D(double x1, double y1, double x2, double y2) {
+    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+
+void task2_6() {
+    cout << "\n--- Zavdannia 2.6 ---" << endl;
+    double x1, y1, x2, y2, x3, y3;
+    cout << "Vvedit koordynaty A (x y): ";
+    cin >> x1 >> y1;
+    cout << "Vvedit koordynaty B (x y): ";
+    cin >> x2 >> y2;
+    cout << "Vvedit koordynaty C (x y): ";
+    cin >> x3 >> y3;
+
+    double a = distance2D(x1, y1, x2, y2);
+    double b = distance2D(x2, y2, x3, y3);
+    double c = distance2D(x3, y3, x1, y1);
+
+    double p = (a + b + c) / 2.0;
+    double s = sqrt(p * (p - a) * (p - b) * (p - c));
+    
+    if (s > 0) cout << "Ploscha trykutnyka = " << s << endl;
+    else cout << "Tochky lezhat na odniy pryamiy!" << endl;
+}
+
+int main() {
+    int nomer;
+    cout << "Oberit nomer zavdannia (1-6): ";
+    cin >> nomer;
+
+    if (nomer == 1) task2_1();
+    else if (nomer == 2) task2_2();
+    else if (nomer == 3) task2_3();
+    else if (nomer == 4) task2_4();
+    else if (nomer == 5) task2_5();
+    else if (nomer == 6) task2_6();
+    else cout << "Nevirniy nomer!" << endl;
+
+    return 0;
+}
